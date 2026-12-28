@@ -1,0 +1,44 @@
+appId: me.noblechicken.markflow
+productName: MarkFlow
+copyright: Copyright (c) 2026 Arpan Goyal
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**/*
+  - electron/**/*
+  - package.json
+  - '!node_modules/**/*'
+asar: true
+npmRebuild: false
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+fileAssociations:
+  - ext: md
+    name: Markdown Document
+    description: Markdown document
+    role: Editor
+  - ext: markdown
+    name: Markdown Document
+    description: Markdown document
+    role: Editor
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: MarkFlow
+  uninstallDisplayName: MarkFlow
+  artifactName: MarkFlow-Setup-${version}.exe
+portable:
+  artifactName: MarkFlow-${version}-Portable.exe
+publish: null

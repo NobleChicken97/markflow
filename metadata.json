@@ -1,6 +1,6 @@
 {
-  "name": "MarkFlow AI",
-  "description": "A professional Markdown to PDF converter with comprehensive markdown support including LaTeX math, task lists, footnotes, custom containers, and AI-assisted styling using Google Gemini.",
-  "keywords": ["markdown", "pdf", "converter", "latex", "math", "katex", "react", "vite"],
+  "name": "MarkFlow",
+  "description": "A focused Markdown to PDF studio for Windows and the web with live page preview, six print themes, templates, PDF layout controls and an optional AI assistant using your own Gemini API key.",
+  "keywords": ["markdown", "pdf", "desktop", "electron", "windows", "katex", "react", "vite"],
   "requestFramePermissions": []
 }

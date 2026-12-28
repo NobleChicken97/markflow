@@ -1,238 +1,144 @@
-# MarkFlow - Markdown to PDF Converter
+# MarkFlow
 
-A sleek, responsive web application that converts Markdown content into beautifully styled, print-ready PDFs with comprehensive markdown support.
+**A focused Markdown → PDF studio for Windows and the web.** Write in Markdown on the left, see the exact printed page on the right, tune the theme, and export a polished PDF without leaving your desk.
 
-🌐 **Live Demo**: [markflow.vercel.app](https://markflow.vercel.app)
+- **Web app:** https://markflow.noblechicken.me
+- **Windows downloads:** see [Releases](https://github.com/NobleChicken97/markflow/releases) for the installer and portable `.exe`.
+- **Repository:** https://github.com/NobleChicken97/markflow
 
-## Features
+## Highlights
 
-✨ **Core Features**
-- Write or paste Markdown content with real-time preview
-- Upload existing `.md`, `.markdown`, or `.txt` files
-- Export to high-quality downloadable PDF
-- Auto-format button to clean up markdown formatting
-- YAML front-matter support for document metadata
+- **Native Windows desktop app** (Electron) with a custom title bar, native menus and Windows controls.
+- **Real PDF export** using Chromium's print engine in a hidden window — saves straight to a `.pdf` file, offline and without a print dialog.
+- **WYSIWYG paper preview** with fit-to-window and manual zoom, live theme switching and accurate page margins.
+- **Six print themes:** Editorial, Modern, Academic, Resume, Developer and Elegant.
+- **PDF layout controls:** A4 / US Letter / US Legal, per-side margins, body text size, line height, and optional title + page-number footer.
+- **Rich Markdown support:** tables, task lists, footnotes, math (KaTeX), highlighted text, sub/superscript, emoji, definition lists, abbreviations, table of contents, callout containers, collapsible details and syntax-highlighted code.
+- **Editing tools:** formatting toolbar, keyboard shortcuts, a safe "Tidy" formatter, word/character/line/reading-time statistics and cursor position.
+- **Document workflow:** templates, open/save/save as, recent files, drag-and-drop, autosaved drafts and standalone HTML export.
+- **AI assistant (bring your own Gemini API key):** improve writing with quick prompts or custom instructions, preview the result before applying, undo AI edits, and generate print-safe CSS overrides for the current theme.
+- **Private and offline-friendly:** all fonts and preview assets are bundled locally; drafts and preferences stay on your device.
 
-📝 **Extended Markdown Support**
-- **Math/LaTeX**: Inline `$E=mc^2$` and block `$$\sum_{i=1}^n x_i$$` equations (KaTeX)
-- **Task Lists**: `- [x] Done` / `- [ ] Todo` checkboxes
-- **Footnotes**: `[^1]` references with automatic numbering
-- **Highlight**: `==marked text==` for highlighting
-- **Sub/Superscript**: `H~2~O` and `x^2^`
-- **Emoji**: `:smile:` `:heart:` and more
-- **Definition Lists**: Term/definition pairs
-- **Abbreviations**: `*[HTML]: HyperText Markup Language`
-- **Table of Contents**: `[[toc]]` auto-generates TOC
-- **Custom Containers**: `:::tip`, `:::warning`, `:::danger`, `:::info`
-- **Collapsible Sections**: `:::details Title` for expandable content
+## Using the Windows app
 
-🎨 **Professional Styling**
-- Clean, modern design with custom color palette
-- Well-defined tables with solid borders
-- Properly styled headings, lists, code blocks, and blockquotes
-- Syntax highlighting for code blocks
+1. Download either artifact from [Releases](https://github.com/NobleChicken97/markflow/releases):
+   - `MarkFlow-Setup-1.1.0.exe` — installer with Start Menu and desktop shortcuts and `.md` / `.markdown` file association (per-user install, no admin prompt required for the default location).
+   - `MarkFlow-1.1.0-Portable.exe` — single-file portable app; runs without installing.
+2. Write Markdown or open a file (`Ctrl+O`), drop a `.md` file anywhere on the window, or start from **New** → template.
+3. Choose a theme in the preview bar and fine-tune page size, margins, font size and page numbers in **Settings**.
+4. Click **Export PDF** (`Ctrl+Shift+E` or `Ctrl+P`) and pick where to save.
 
-📱 **Responsive Design**
-- Fully responsive - works on desktop, tablet, and mobile
-- Resizable split pane (drag to adjust editor/preview ratio)
-- Mobile view toggle between Editor and Preview modes
-- Touch-friendly interface
+The build is currently **unsigned**, so Windows SmartScreen may show a "Windows protected your PC" prompt on first launch. Choose *More info → Run anyway*. Signed builds can be produced by configuring a code-signing certificate with `electron-builder`.
 
-## Color Palette
+### Keyboard shortcuts
 
-| Color | Hex | Usage |
-|-------|-----|-------|
-| Rich Black | `#0A0908` | Text, borders |
-| Dark Slate | `#22333B` | Headers, toolbar |
-| Off White | `#F2F4F3` | Backgrounds |
-| Tan | `#A9927D` | Accents, highlights |
-| Brown | `#5E503F` | Secondary accents |
+| Action | Shortcut |
+| --- | --- |
+| New document | `Ctrl+N` |
+| Open file | `Ctrl+O` |
+| Save | `Ctrl+S` |
+| Save as | `Ctrl+Shift+S` |
+| Export PDF | `Ctrl+Shift+E` or `Ctrl+P` |
+| Settings | `Ctrl+,` |
+| Bold / Italic / Link (in editor) | `Ctrl+B` / `Ctrl+I` / `Ctrl+K` |
+| Indent / outdent selected lines | `Tab` / `Shift+Tab` |
+| Close side panel | `Esc` |
 
-## Getting Started
+## Using the web app
 
-### Prerequisites
-- Node.js 18+
-- npm or yarn
+Open https://markflow.noblechicken.me. The web edition has the same editor, themes, templates, settings and AI assistant. Because browsers cannot silently write `.pdf` files, **Export PDF** opens a clean print window — choose **Save as PDF** in the print dialog. Saving Markdown downloads a copy, and recent-file tracking is desktop-only.
 
-### Installation
+## Markdown support
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/NobleChicken97/markflow.git
-   cd markflow
-   ```
+| Feature | Syntax |
+| --- | --- |
+| Headings, lists, tables, code fences, blockquotes | Standard GitHub-flavored Markdown |
+| Task lists | `- [ ] Todo` / `- [x] Done` |
+| Footnotes | `Text[^1]` + `[^1]: Note` |
+| Math (KaTeX) | `$E = mc^2$` inline, `$$ … $$` display |
+| Highlight | `==text==` |
+| Sub / superscript | `H~2~O`, `x^2^` |
+| Emoji | `:sparkles:` |
+| Table of contents | `[[toc]]` |
+| Callouts | `::: tip Title`, also `info`, `warning`, `danger`, `note`, `success` |
+| Collapsible section | `::: details Title` |
+| Definition lists | `Term` followed by `: definition` |
+| Abbreviations | `*[HTML]: HyperText Markup Language` |
+| YAML front matter | `title`, `author` (used for document title and suggested file name) |
 
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
+## Development
 
-3. Start the development server:
-   ```bash
-   npm run dev
-   ```
-
-4. Open http://localhost:3000 in your browser
-
-## Markdown Syntax Reference
-
-### Math Equations (LaTeX)
-```markdown
-Inline: $E = mc^2$
-Block:
-$$
-\\sum_{i=1}^{n} x_i = x_1 + x_2 + ... + x_n
-$$
-```
-
-### Task Lists
-```markdown
-- [x] Completed task
-- [ ] Pending task
-```
-
-### Footnotes
-```markdown
-Here is a footnote reference[^1].
-
-[^1]: This is the footnote content.
-```
-
-### Highlighting & Formatting
-```markdown
-==highlighted text==
-H~2~O (subscript)
-x^2^ (superscript)
-:smile: :heart: (emoji)
-```
-
-### Definition Lists
-```markdown
-Term
-: Definition of the term
-```
-
-### Abbreviations
-```markdown
-The HTML specification is maintained by the W3C.
-
-*[HTML]: Hyper Text Markup Language
-*[W3C]: World Wide Web Consortium
-```
-
-### Table of Contents
-```markdown
-[[toc]]
-```
-
-### Custom Containers
-```markdown
-::: tip Pro Tip
-Helpful information here
-:::
-
-::: warning
-Be careful about this
-:::
-
-::: danger
-Critical warning!
-:::
-
-::: info
-Additional information
-:::
-
-::: details Click to expand
-Hidden content revealed on click
-:::
-```
-
-## Deployment to Vercel
-
-### Quick Deploy
-
-1. Push your code to GitHub
-2. Import the project in [Vercel](https://vercel.com)
-3. Configure build settings:
-   - **Framework Preset**: Vite
-   - **Build Command**: `npm run build`
-   - **Output Directory**: `dist`
-4. (Optional) Add environment variable for AI features:
-   - `VITE_GEMINI_API_KEY`: Your Gemini API key
-5. Deploy!
-
-### Manual Build
+Requirements: Node.js 20+ and npm 10+ (developed on Node 26 and npm 11).
 
 ```bash
-npm run build
+npm install
+npm run dev          # Vite dev server at http://localhost:3000
+npm run build        # production web build into dist/
+npm run preview      # serve the production web build
+npm run typecheck    # strict TypeScript check
+npm test             # Vitest unit tests
 ```
 
-The output will be in the `dist` folder.
+### Desktop development and packaging
 
-## Usage
-
-### Basic Workflow
-1. Type or paste your Markdown in the left editor
-2. See real-time preview on the right
-3. Use "Auto Format" to clean up spacing
-4. Click "Download PDF" to export
-
-### File Upload
-- Click the upload icon to import an existing Markdown file
-- Supported formats: `.md`, `.markdown`, `.txt`
-
-### Resizable Panes
-- Drag the divider between editor and preview to resize
-- On mobile, use the Editor/Preview toggle buttons
-
-### YAML Front Matter
-Add metadata to your document:
-```markdown
----
-title: My Document
-author: John Doe
----
-
-# Your content here...
+```bash
+npm run desktop          # build the renderer and launch Electron
+npm run desktop:smoke    # build + end-to-end Electron smoke test (PDF export, IPC, launch file)
+npm run dist:win         # build the Windows installer and portable .exe into release/
 ```
 
-## Tech Stack
+`release/` is git-ignored and holds the generated artifacts:
 
-- **Framework**: React 19 + TypeScript
-- **Build Tool**: Vite 6
-- **Styling**: Tailwind CSS 3.4
-- **Markdown**: markdown-it with plugins:
-  - `@mdit/plugin-katex` - Math/LaTeX equations
-  - `markdown-it-task-lists` - Checkboxes
-  - `markdown-it-footnote` - Footnotes
-  - `markdown-it-mark` - Highlights
-  - `markdown-it-sub/sup` - Subscript/Superscript
-  - `markdown-it-emoji` - Emoji support
-  - `markdown-it-container` - Custom containers
-  - `markdown-it-deflist` - Definition lists
-  - `markdown-it-abbr` - Abbreviations
-  - `markdown-it-toc-done-right` - Table of Contents
-- **Code Highlighting**: highlight.js
-- **PDF Generation**: Browser native print-to-PDF
-- **AI** (optional): Google Gemini API
+- `release/MarkFlow-Setup-<version>.exe` — NSIS installer
+- `release/MarkFlow-<version>-Portable.exe` — portable executable
+- `release/win-unpacked/` — unpacked app for quick testing
 
-## Project Structure
+Regenerate the icon assets (`build/icon.png`, `build/icon.ico`) with:
 
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/make-icon.ps1
 ```
-markflow/
-├── components/
-│   ├── Editor.tsx       # Markdown input editor
-│   ├── Preview.tsx      # PDF preview pane
-│   └── Toolbar.tsx      # Header with actions
-├── services/
-│   ├── geminiService.ts # AI integration (optional)
-│   └── markdownService.ts # Markdown parsing
-├── App.tsx              # Main application
-├── types.ts             # TypeScript definitions
-└── index.tsx            # Entry point
+
+## Project structure
+
+```text
+electron/            Electron main process, preload bridge and PDF pipeline (CommonJS)
+components/          React UI: Toolbar, Editor, Preview, AIPanel, SettingsPanel, PrintView
+services/            Themes, Markdown pipeline, editor actions, templates, storage, AI, export, desktop
+tests/               Vitest unit tests and Electron smoke fixture
+scripts/             Icon generator and maintenance scripts
+build/               App icon resources used by electron-builder
+electron-builder.yml Windows packaging configuration (NSIS + portable, file associations)
+vercel.json          Vercel build configuration (outputs dist/)
 ```
+
+## How PDF export works
+
+Rendering and export are entirely local:
+
+1. The preview renders sanitized Markdown HTML with the selected theme CSS.
+2. On export, the renderer sends the document HTML, theme CSS and layout options to the main process.
+3. The main process opens a hidden window pointed at the same bundled app in `?print=1` mode, waits for fonts and images, then calls `webContents.printToPDF()` with the chosen page size, margins, backgrounds and footer template.
+4. The PDF is written directly to the path chosen in the native save dialog.
+
+In the browser, the same HTML and CSS are written into a clean print window with `@page` margins, and the browser's own print dialog creates the PDF.
+
+## Privacy and security
+
+- **Local-first:** drafts, preferences and the optional Gemini API key are stored in `localStorage` on your device. Nothing is uploaded by MarkFlow itself.
+- **AI is opt-in:** the assistant only works after you paste your own Google Gemini API key in Settings. AI requests go directly to Google's Gemini API (through the Electron main process on desktop) and are not proxied by this project.
+- **Sanitized rendering:** raw HTML in Markdown is sanitized with DOMPurify; scripts, event handlers, iframes, forms and inline styles from untrusted HTML are blocked. KaTeX math output is preserved through separate trusted placeholders.
+- **Electron hardening:** `contextIsolation` and renderer sandboxing are enabled, Node integration is disabled, navigation and new windows are denied, external links open in the default browser, and the preload exposes a small validated IPC bridge.
+- **Content Security Policy** restricts scripts, styles, fonts, images and network connections in the renderer.
+- **Unsigned binaries:** code signing is not configured in this repository; verify checksums if you redistribute builds.
 
 ## License
 
-MIT License
+This project is licensed under the MIT License. See [LICENSE](LICENSE).
+
+## Author
+
+- **Author:** Arpan Goyal
+- **LinkedIn:** [linkedin.com/in/arpangoyal97](https://www.linkedin.com/in/arpangoyal97/)
+- **GitHub:** [github.com/NobleChicken97](https://github.com/NobleChicken97)
+- **Email:** [arpangoyal2005@Gmail.com](mailto:arpangoyal2005@gmail.com)
