@@ -28,6 +28,10 @@
 3. Choose a theme in the preview bar and fine-tune page size, margins, font size and page numbers in **Settings**.
 4. Click **Export PDF** (`Ctrl+Shift+E` or `Ctrl+P`) and pick where to save.
 
+After installing with the setup executable, press the **Windows key** and type **MarkFlow** to launch it from Start Menu search. The installer also adds a desktop shortcut and registers `.md` / `.markdown` files with MarkFlow.
+
+The **portable** executable runs without installing anything, so it does not create a Start Menu entry — use the setup installer if you want MarkFlow to appear in Start Menu search.
+
 The build is currently **unsigned**, so Windows SmartScreen may show a "Windows protected your PC" prompt on first launch. Choose *More info → Run anyway*. Signed builds can be produced by configuring a code-signing certificate with `electron-builder`.
 
 ### Keyboard shortcuts
